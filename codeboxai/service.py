@@ -40,8 +40,7 @@ class CodeExecutionService:
                 if deps_result["status"] == "error":
                     logger.error(f"Failed to install dependencies: {deps_result['error']}")
                     raise ValueError(
-                        f"Failed to install dependencies: {
-                                     deps_result['error']}"
+                        f"Failed to install dependencies: {deps_result['error']}"
                     )
 
             self.sessions[session_id] = {

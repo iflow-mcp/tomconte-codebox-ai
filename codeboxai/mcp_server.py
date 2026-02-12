@@ -189,3 +189,14 @@ def create_mcp_server(
         return result
 
     return mcp
+
+
+def main():
+    """Main entry point for MCP server"""
+    import sys
+    mcp = create_mcp_server("CodeBox-AI")
+    mcp.run()
+
+
+if __name__ == "__main__":
+    main()

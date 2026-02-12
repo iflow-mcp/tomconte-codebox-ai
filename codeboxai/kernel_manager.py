@@ -22,13 +22,17 @@ class KernelManager:
             self.docker_client = docker.from_env()
             logger.info(f"Docker client initialized. API version: {self.docker_client.api.version()}")
         except Exception as e:
-            logger.error(f"Error initializing Docker client: {e}")
-            raise
+            logger.warning(f"Error initializing Docker client: {e}")
+            # Don't raise error - allow MCP server to start even without Docker
+            self.docker_client = None
 
         self.image_name = image_name
         self.kernels: Dict[str, Dict[str, Any]] = {}
         self.connection_dir = Path(tempfile.mkdtemp(prefix="kernel_connections_"))
-        self._ensure_kernel_image()
+
+        # Only try to ensure image if Docker is available
+        if self.docker_client:
+            self._ensure_kernel_image()
 
     def _ensure_kernel_image(self):
         try:
@@ -79,6 +83,9 @@ class KernelManager:
         return connection_info, connection_file
 
     def start_kernel(self, kernel_id: str, mount_points: Optional[List[MountPoint]] = None) -> None:
+        if not self.docker_client:
+            raise RuntimeError("Docker client is not available. Cannot start kernel without Docker.")
+
         logger.info(f"Starting kernel {kernel_id}...")
 
         connection_info, connection_file = self._create_connection_file(kernel_id)

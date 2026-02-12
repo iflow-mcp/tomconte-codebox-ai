@@ -1,5 +1,5 @@
 [project]
-name = "codebox-ai"
+name = "iflow-mcp_tomconte-codebox-ai"
 version = "0.1.0"
 description = "A secure Python code execution service that provides a self-hosted alternative to OpenAI's Code Interpreter"
 readme = "README.md"
@@ -19,6 +19,14 @@ dependencies = [
     "jupyter_client>=8.6.3",
     "mcp[cli]>=0.1.0",
 ]
+
+[project.scripts]
+iflow-mcp-tomconte-codebox-ai = "codeboxai.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["codeboxai*"]
+exclude = ["adr*", "tests*", "examples*", "docs*"]
 
 [dependency-groups]
 dev = [
